@@ -1,0 +1,1346 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <NonVisualComponents>
+    <Menu class="javax.swing.JMenuBar" name="barraMenu">
+      <SubComponents>
+        <Menu class="javax.swing.JMenu" name="menuSimulacion">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Simulaci&#xf3;n"/>
+          </Properties>
+          <SubComponents>
+            <MenuItem class="javax.swing.JMenuItem" name="mnuNueva">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Nueva simulaci&#xf3;n"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mnuNuevaActionPerformed"/>
+              </Events>
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="mnuIrSimulacion">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Ir a la simulaci&#xf3;n"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mnuIrSimulacionActionPerformed"/>
+              </Events>
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="mnuRetomar">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Retomar simulaci&#xf3;n guardada"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mnuRetomarActionPerformed"/>
+              </Events>
+            </MenuItem>
+            <MenuItem class="javax.swing.JMenuItem" name="mnuSalir">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Salir"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mnuSalirActionPerformed"/>
+              </Events>
+            </MenuItem>
+          </SubComponents>
+        </Menu>
+        <Menu class="javax.swing.JMenu" name="menuReportes">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Reportes"/>
+          </Properties>
+          <SubComponents>
+            <MenuItem class="javax.swing.JMenuItem" name="mnuVerReporte">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Ver reporte final"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mnuVerReporteActionPerformed"/>
+              </Events>
+            </MenuItem>
+          </SubComponents>
+        </Menu>
+      </SubComponents>
+    </Menu>
+  </NonVisualComponents>
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="3"/>
+    <Property name="title" type="java.lang.String" value="Simulador de Ecosistema"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="menuBar" type="java.lang.String" value="barraMenu"/>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="false"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+    <AuxValue name="designerSize" type="java.awt.Dimension" value="-84,-19,0,5,115,114,0,18,106,97,118,97,46,97,119,116,46,68,105,109,101,110,115,105,111,110,65,-114,-39,-41,-84,95,68,20,2,0,2,73,0,6,104,101,105,103,104,116,73,0,5,119,105,100,116,104,120,112,0,0,2,-28,0,0,4,-24"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+        <Group type="103" groupAlignment="0" attributes="0">
+            <Component id="panelCards" alignment="0" max="32767" attributes="0"/>
+            <Group type="102" alignment="0" attributes="0">
+                <EmptySpace max="-2" attributes="0"/>
+                <Component id="lblEstado" max="32767" attributes="0"/>
+                <EmptySpace max="-2" attributes="0"/>
+            </Group>
+        </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+        <Group type="103" groupAlignment="0" attributes="0">
+            <Group type="102" alignment="0" attributes="0">
+                <Component id="panelCards" pref="640" max="32767" attributes="0"/>
+                <EmptySpace max="-2" attributes="0"/>
+                <Component id="lblEstado" min="-2" max="-2" attributes="0"/>
+                <EmptySpace max="-2" attributes="0"/>
+            </Group>
+        </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JPanel" name="panelCards">
+      <Properties>
+        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+          <Dimension value="[1240, 650]"/>
+        </Property>
+      </Properties>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignCardLayout"/>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="panelConfig">
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignCardLayout" value="org.netbeans.modules.form.compat2.layouts.DesignCardLayout$CardConstraintsDescription">
+              <CardConstraints cardName="config"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout>
+            <DimensionLayout dim="0">
+                <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" alignment="0" attributes="0">
+                        <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Component id="lblTituloConfig" alignment="0" min="-2" max="-2" attributes="0"/>
+                            <Component id="lblSubConfig" alignment="0" min="-2" max="-2" attributes="0"/>
+                            <Component id="panelPoblacion" alignment="0" min="-2" pref="560" max="-2" attributes="0"/>
+                            <Component id="panelEscenario" alignment="0" min="-2" pref="560" max="-2" attributes="0"/>
+                            <Component id="lblErrorConfig" alignment="0" min="-2" pref="560" max="-2" attributes="0"/>
+                            <Group type="102" alignment="0" attributes="0">
+                                <Component id="btnRetomar" min="-2" pref="240" max="-2" attributes="0"/>
+                                <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                <Component id="btnComenzar" min="-2" pref="240" max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                        <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                    </Group>
+                </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+                <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" alignment="0" attributes="0">
+                        <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                        <Component id="lblTituloConfig" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="lblSubConfig" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                        <Component id="panelPoblacion" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="panelEscenario" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="lblErrorConfig" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                        <Group type="103" groupAlignment="3" attributes="0">
+                            <Component id="btnRetomar" alignment="3" min="-2" pref="44" max="-2" attributes="0"/>
+                            <Component id="btnComenzar" alignment="3" min="-2" pref="44" max="-2" attributes="0"/>
+                        </Group>
+                        <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                    </Group>
+                </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblTituloConfig">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Configuraci&#xf3;n inicial"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="26" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="20" green="5e" red="1b" type="rgb"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblSubConfig">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Eleg&#xed; c&#xf3;mo arranca el ecosistema. Despu&#xe9;s lo vas a ver evolucionar turno a turno."/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="6e" green="6e" red="6e" type="rgb"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Container class="javax.swing.JPanel" name="panelPoblacion">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                    <TitledBorder title="Poblaci&#xf3;n inicial"/>
+                  </Border>
+                </Property>
+              </Properties>
+
+              <Layout>
+                <DimensionLayout dim="0">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="0" attributes="0">
+                                <Component id="lblPlantas" alignment="0" min="-2" pref="110" max="-2" attributes="0"/>
+                                <Component id="lblConejos" alignment="0" min="-2" pref="110" max="-2" attributes="0"/>
+                                <Component id="lblLobos" alignment="0" min="-2" pref="110" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="0" attributes="0">
+                                <Component id="txtPlantas" alignment="0" min="-2" pref="80" max="-2" attributes="0"/>
+                                <Component id="txtConejos" alignment="0" min="-2" pref="80" max="-2" attributes="0"/>
+                                <Component id="txtLobos" alignment="0" min="-2" pref="80" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="0" attributes="0">
+                                <Component id="lblRangoPlantas" alignment="0" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblRangoConejos" alignment="0" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblRangoLobos" alignment="0" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="32767" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblPlantas" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="txtPlantas" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblRangoPlantas" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblConejos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="txtConejos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblRangoConejos" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblLobos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="txtLobos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblRangoLobos" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="lblPlantas">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Plantas"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/planta.png"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JTextField" name="txtPlantas">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="15"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblRangoPlantas">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="entre 5 y 30"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="12" style="0"/>
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="6e" green="6e" red="6e" type="rgb"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblConejos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Conejos"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/conejo.png"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JTextField" name="txtConejos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="8"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblRangoConejos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="entre 2 y 15"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="12" style="0"/>
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="6e" green="6e" red="6e" type="rgb"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblLobos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Lobos"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/lobo.png"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JTextField" name="txtLobos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="2"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblRangoLobos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="entre 1 y 5"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="12" style="0"/>
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="6e" green="6e" red="6e" type="rgb"/>
+                    </Property>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="panelEscenario">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                    <TitledBorder title="Escenario"/>
+                  </Border>
+                </Property>
+              </Properties>
+
+              <Layout>
+                <DimensionLayout dim="0">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="0" attributes="0">
+                                <Component id="lblClima" alignment="0" min="-2" pref="110" max="-2" attributes="0"/>
+                                <Component id="lblTurnos" alignment="0" min="-2" pref="110" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="0" attributes="0">
+                                <Component id="cmbClima" alignment="0" min="-2" pref="130" max="-2" attributes="0"/>
+                                <Component id="txtTurnos" alignment="0" min="-2" pref="80" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                            <Component id="lblRangoTurnos" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="32767" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblClima" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="cmbClima" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblTurnos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="txtTurnos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblRangoTurnos" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="lblClima">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Clima inicial"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JComboBox" name="cmbClima">
+                  <Properties>
+                    <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                      <StringArray count="4">
+                        <StringItem index="0" value="SOLEADO"/>
+                        <StringItem index="1" value="LLUVIOSO"/>
+                        <StringItem index="2" value="SEQUIA"/>
+                        <StringItem index="3" value="INVIERNO"/>
+                      </StringArray>
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+                  </AuxValues>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblTurnos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Turnos totales"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JTextField" name="txtTurnos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="20"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblRangoTurnos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="entre 10 y 50"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="12" style="0"/>
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="6e" green="6e" red="6e" type="rgb"/>
+                    </Property>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JLabel" name="lblErrorConfig">
+              <Properties>
+                <Property name="text" type="java.lang.String" value=" "/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="1c" green="1c" red="b7" type="rgb"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnRetomar">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Retomar simulaci&#xf3;n guardada"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+                <Property name="enabled" type="boolean" value="false"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRetomarActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnComenzar">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Comenzar simulaci&#xf3;n"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="16" style="1"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnComenzarActionPerformed"/>
+              </Events>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="panelSimulacion">
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignCardLayout" value="org.netbeans.modules.form.compat2.layouts.DesignCardLayout$CardConstraintsDescription">
+              <CardConstraints cardName="sim"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout>
+            <DimensionLayout dim="0">
+                <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" alignment="0" attributes="0">
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Component id="panelEstado" alignment="0" max="32767" attributes="0"/>
+                            <Group type="102" alignment="0" attributes="0">
+                                <Component id="scrEntidades" pref="640" max="32767" attributes="0"/>
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="scrEventos" min="-2" pref="560" max="-2" attributes="0"/>
+                            </Group>
+                            <Component id="panelIntervencion" alignment="0" max="32767" attributes="0"/>
+                            <Group type="102" alignment="0" attributes="0">
+                                <Component id="btnNueva" min="-2" max="-2" attributes="0"/>
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="btnVerReporte" min="-2" max="-2" attributes="0"/>
+                                <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                <Component id="btnAvanzar" min="-2" pref="260" max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                        <EmptySpace max="-2" attributes="0"/>
+                    </Group>
+                </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+                <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" alignment="0" attributes="0">
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="panelEstado" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Component id="scrEntidades" alignment="0" pref="330" max="32767" attributes="0"/>
+                            <Component id="scrEventos" alignment="0" pref="330" max="32767" attributes="0"/>
+                        </Group>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="panelIntervencion" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                        <Group type="103" groupAlignment="3" attributes="0">
+                            <Component id="btnNueva" alignment="3" min="-2" pref="44" max="-2" attributes="0"/>
+                            <Component id="btnVerReporte" alignment="3" min="-2" pref="44" max="-2" attributes="0"/>
+                            <Component id="btnAvanzar" alignment="3" min="-2" pref="44" max="-2" attributes="0"/>
+                        </Group>
+                        <EmptySpace max="-2" attributes="0"/>
+                    </Group>
+                </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Container class="javax.swing.JPanel" name="panelEstado">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                    <TitledBorder title="Estado del ecosistema"/>
+                  </Border>
+                </Property>
+              </Properties>
+
+              <Layout>
+                <DimensionLayout dim="0">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="lblTurno" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
+                            <Component id="lblClimaActual" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                            <Component id="lblNPlantas" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                            <Component id="lblNConejos" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
+                            <Component id="lblNLobos" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblTurno" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblClimaActual" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblNPlantas" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblNConejos" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblNLobos" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="lblTurno">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Turno: -"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="16" style="1"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblClimaActual">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Clima: -"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="16" style="1"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblNPlantas">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Plantas: -"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="16" style="1"/>
+                    </Property>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/planta.png"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblNConejos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Conejos: -"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="16" style="1"/>
+                    </Property>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/conejo.png"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblNLobos">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Lobos: -"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="16" style="1"/>
+                    </Property>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/imagenes/lobo.png"/>
+                    </Property>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JScrollPane" name="scrEntidades">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                    <TitledBorder title="Entidades vivas"/>
+                  </Border>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JTable" name="tblEntidades">
+                  <Properties>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                      <Table columnCount="5" rowCount="0">
+                        <Column editable="false" title="Tipo" type="java.lang.Object"/>
+                        <Column editable="false" title="Nombre" type="java.lang.Object"/>
+                        <Column editable="false" title="Energ&#xed;a" type="java.lang.Object"/>
+                        <Column editable="false" title="Edad (turnos)" type="java.lang.Object"/>
+                        <Column editable="false" title="Detalle" type="java.lang.Object"/>
+                      </Table>
+                    </Property>
+                    <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                      <TableColumnModel selectionModel="0">
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="110" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="130" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="70" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="170" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                      </TableColumnModel>
+                    </Property>
+                    <Property name="selectionMode" type="int" value="0"/>
+                    <Property name="rowHeight" type="int" value="26"/>
+                  </Properties>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JScrollPane" name="scrEventos">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                    <TitledBorder title="Eventos del &#xfa;ltimo turno"/>
+                  </Border>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+              </AuxValues>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+              <SubComponents>
+                <Component class="javax.swing.JList" name="lstEventos">
+                  <Properties>
+                    <Property name="model" type="javax.swing.ListModel" editor="org.netbeans.modules.form.editors2.ListModelEditor">
+                      <StringArray count="0"/>
+                    </Property>
+                    <Property name="selectionMode" type="int" value="0"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="12" style="0"/>
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+                  </AuxValues>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Container class="javax.swing.JPanel" name="panelIntervencion">
+              <Properties>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                    <TitledBorder title="Intervenci&#xf3;n del jugador (cada 3 turnos)"/>
+                  </Border>
+                </Property>
+              </Properties>
+
+              <Layout>
+                <DimensionLayout dim="0">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="lblIntervencion" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="32767" attributes="0"/>
+                        </Group>
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="lblCambiarClima" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="cmbClimaNuevo" min="-2" pref="130" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="btnCambiarClima" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+                            <Component id="lblAgregar" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="cmbTipo" min="-2" pref="110" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="lblEnergia" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="txtEnergia" min="-2" pref="60" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="btnAgregar" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="32767" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+                <DimensionLayout dim="1">
+                    <Group type="103" groupAlignment="0" attributes="0">
+                        <Group type="102" alignment="0" attributes="0">
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Component id="lblIntervencion" min="-2" max="-2" attributes="0"/>
+                            <EmptySpace max="-2" attributes="0"/>
+                            <Group type="103" groupAlignment="3" attributes="0">
+                                <Component id="lblCambiarClima" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="cmbClimaNuevo" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="btnCambiarClima" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblAgregar" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="cmbTipo" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="lblEnergia" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="txtEnergia" alignment="3" min="-2" max="-2" attributes="0"/>
+                                <Component id="btnAgregar" alignment="3" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                            <EmptySpace max="-2" attributes="0"/>
+                        </Group>
+                    </Group>
+                </DimensionLayout>
+              </Layout>
+              <SubComponents>
+                <Component class="javax.swing.JLabel" name="lblIntervencion">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="No hay una simulaci&#xf3;n en curso."/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="1"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblCambiarClima">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Cambiar clima a:"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JComboBox" name="cmbClimaNuevo">
+                  <Properties>
+                    <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                      <StringArray count="4">
+                        <StringItem index="0" value="SOLEADO"/>
+                        <StringItem index="1" value="LLUVIOSO"/>
+                        <StringItem index="2" value="SEQUIA"/>
+                        <StringItem index="3" value="INVIERNO"/>
+                      </StringArray>
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+                  </AuxValues>
+                </Component>
+                <Component class="javax.swing.JButton" name="btnCambiarClima">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Cambiar clima"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCambiarClimaActionPerformed"/>
+                  </Events>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblAgregar">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Agregar:"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JComboBox" name="cmbTipo">
+                  <Properties>
+                    <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                      <StringArray count="3">
+                        <StringItem index="0" value="Planta"/>
+                        <StringItem index="1" value="Conejo"/>
+                        <StringItem index="2" value="Lobo"/>
+                      </StringArray>
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+                  </AuxValues>
+                </Component>
+                <Component class="javax.swing.JLabel" name="lblEnergia">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Energ&#xed;a (10-100, opcional):"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JTextField" name="txtEnergia">
+                  <Properties>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                    <Property name="toolTipText" type="java.lang.String" value="Dejala vac&#xed;a para que la energ&#xed;a sea al azar"/>
+                  </Properties>
+                </Component>
+                <Component class="javax.swing.JButton" name="btnAgregar">
+                  <Properties>
+                    <Property name="text" type="java.lang.String" value="Agregar entidad"/>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="Segoe UI" size="14" style="0"/>
+                    </Property>
+                  </Properties>
+                  <Events>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAgregarActionPerformed"/>
+                  </Events>
+                </Component>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JButton" name="btnNueva">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Nueva simulaci&#xf3;n"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnNuevaActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnVerReporte">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Ver reporte final"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+                <Property name="enabled" type="boolean" value="false"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVerReporteActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnAvanzar">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="AVANZAR TURNO"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="16" style="1"/>
+                </Property>
+                <Property name="enabled" type="boolean" value="false"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAvanzarActionPerformed"/>
+              </Events>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="panelReporte">
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignCardLayout" value="org.netbeans.modules.form.compat2.layouts.DesignCardLayout$CardConstraintsDescription">
+              <CardConstraints cardName="reporte"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout>
+            <DimensionLayout dim="0">
+                <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" alignment="0" attributes="0">
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Component id="lblTituloReporte" alignment="0" min="-2" max="-2" attributes="0"/>
+                            <Component id="lblCausa" alignment="0" min="-2" max="-2" attributes="0"/>
+                            <Component id="lblCausaDetalle" alignment="0" min="-2" max="-2" attributes="0"/>
+                            <Component id="tabsReporte" alignment="0" max="32767" attributes="0"/>
+                            <Group type="102" alignment="0" attributes="0">
+                                <Component id="btnVolverSim" min="-2" max="-2" attributes="0"/>
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="btnNuevaReporte" min="-2" max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                        <EmptySpace max="-2" attributes="0"/>
+                    </Group>
+                </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+                <Group type="103" groupAlignment="0" attributes="0">
+                    <Group type="102" alignment="0" attributes="0">
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="lblTituloReporte" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="lblCausa" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace max="-2" attributes="0"/>
+                        <Component id="lblCausaDetalle" min="-2" max="-2" attributes="0"/>
+                        <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                        <Component id="tabsReporte" pref="400" max="32767" attributes="0"/>
+                        <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                        <Group type="103" groupAlignment="3" attributes="0">
+                            <Component id="btnVolverSim" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
+                            <Component id="btnNuevaReporte" alignment="3" min="-2" pref="36" max="-2" attributes="0"/>
+                        </Group>
+                        <EmptySpace max="-2" attributes="0"/>
+                    </Group>
+                </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="lblTituloReporte">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Reporte final"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="26" style="1"/>
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="20" green="5e" red="1b" type="rgb"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblCausa">
+              <Properties>
+                <Property name="text" type="java.lang.String" value=" "/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="16" style="1"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="lblCausaDetalle">
+              <Properties>
+                <Property name="text" type="java.lang.String" value=" "/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Container class="javax.swing.JTabbedPane" name="tabsReporte">
+              <Properties>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+              </Properties>
+
+              <Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
+              <SubComponents>
+                <Container class="javax.swing.JPanel" name="panelResumen">
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+                      <JTabbedPaneConstraints tabName="Resumen">
+                        <Property name="tabTitle" type="java.lang.String" value="Resumen"/>
+                      </JTabbedPaneConstraints>
+                    </Constraint>
+                  </Constraints>
+
+                  <Layout>
+                    <DimensionLayout dim="0">
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Group type="102" alignment="0" attributes="0">
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Group type="103" groupAlignment="0" attributes="0">
+                                    <Component id="lblActividad" alignment="0" min="-2" max="-2" attributes="0"/>
+                                    <Component id="lblCazador" alignment="0" min="-2" max="-2" attributes="0"/>
+                                    <Group type="102" alignment="0" attributes="0">
+                                        <Component id="scrLongevos" pref="380" max="32767" attributes="0"/>
+                                        <EmptySpace max="-2" attributes="0"/>
+                                        <Component id="scrNacMuertes" pref="380" max="32767" attributes="0"/>
+                                    </Group>
+                                </Group>
+                                <EmptySpace max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                    </DimensionLayout>
+                    <DimensionLayout dim="1">
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Group type="102" alignment="0" attributes="0">
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="lblActividad" min="-2" max="-2" attributes="0"/>
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="lblCazador" min="-2" max="-2" attributes="0"/>
+                                <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                <Group type="103" groupAlignment="0" attributes="0">
+                                    <Component id="scrLongevos" alignment="0" pref="200" max="32767" attributes="0"/>
+                                    <Component id="scrNacMuertes" alignment="0" pref="200" max="32767" attributes="0"/>
+                                </Group>
+                                <EmptySpace max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                    </DimensionLayout>
+                  </Layout>
+                  <SubComponents>
+                    <Component class="javax.swing.JLabel" name="lblActividad">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Turno de mayor actividad: -"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="14" style="0"/>
+                        </Property>
+                      </Properties>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="lblCazador">
+                      <Properties>
+                        <Property name="text" type="java.lang.String" value="Lobo con m&#xe1;s cacer&#xed;as exitosas: -"/>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="14" style="0"/>
+                        </Property>
+                      </Properties>
+                    </Component>
+                    <Container class="javax.swing.JScrollPane" name="scrLongevos">
+                      <Properties>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                            <TitledBorder title="Entidad m&#xe1;s longeva de cada tipo"/>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                      </AuxValues>
+
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                      <SubComponents>
+                        <Component class="javax.swing.JTable" name="tblLongevos">
+                          <Properties>
+                            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                              <Table columnCount="3" rowCount="0">
+                                <Column editable="false" title="Tipo" type="java.lang.Object"/>
+                                <Column editable="false" title="Nombre" type="java.lang.Object"/>
+                                <Column editable="false" title="Edad (turnos)" type="java.lang.Object"/>
+                              </Table>
+                            </Property>
+                            <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                              <TableColumnModel selectionModel="0">
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="90" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="150" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                              </TableColumnModel>
+                            </Property>
+                            <Property name="selectionMode" type="int" value="0"/>
+                            <Property name="rowHeight" type="int" value="26"/>
+                          </Properties>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                    <Container class="javax.swing.JScrollPane" name="scrNacMuertes">
+                      <Properties>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                            <TitledBorder title="Nacimientos y muertes (toda la simulaci&#xf3;n)"/>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                      </AuxValues>
+
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                      <SubComponents>
+                        <Component class="javax.swing.JTable" name="tblNacMuertes">
+                          <Properties>
+                            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                              <Table columnCount="3" rowCount="0">
+                                <Column editable="false" title="Poblaci&#xf3;n" type="java.lang.Object"/>
+                                <Column editable="false" title="Nacimientos" type="java.lang.Object"/>
+                                <Column editable="false" title="Muertes" type="java.lang.Object"/>
+                              </Table>
+                            </Property>
+                            <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                              <TableColumnModel selectionModel="0">
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                              </TableColumnModel>
+                            </Property>
+                            <Property name="selectionMode" type="int" value="0"/>
+                            <Property name="rowHeight" type="int" value="26"/>
+                          </Properties>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                  </SubComponents>
+                </Container>
+                <Container class="javax.swing.JPanel" name="panelEstadisticas">
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+                      <JTabbedPaneConstraints tabName="Estad&#xed;sticas de poblaci&#xf3;n">
+                        <Property name="tabTitle" type="java.lang.String" value="Estad&#xed;sticas de poblaci&#xf3;n"/>
+                      </JTabbedPaneConstraints>
+                    </Constraint>
+                  </Constraints>
+
+                  <Layout>
+                    <DimensionLayout dim="0">
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Group type="102" alignment="0" attributes="0">
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Group type="103" groupAlignment="0" attributes="0">
+                                    <Component id="scrMaxMin" alignment="0" max="32767" attributes="0"/>
+                                    <Component id="scrHistorial" alignment="0" max="32767" attributes="0"/>
+                                </Group>
+                                <EmptySpace max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                    </DimensionLayout>
+                    <DimensionLayout dim="1">
+                        <Group type="103" groupAlignment="0" attributes="0">
+                            <Group type="102" alignment="0" attributes="0">
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="scrMaxMin" min="-2" pref="150" max="-2" attributes="0"/>
+                                <EmptySpace max="-2" attributes="0"/>
+                                <Component id="scrHistorial" pref="250" max="32767" attributes="0"/>
+                                <EmptySpace max="-2" attributes="0"/>
+                            </Group>
+                        </Group>
+                    </DimensionLayout>
+                  </Layout>
+                  <SubComponents>
+                    <Container class="javax.swing.JScrollPane" name="scrMaxMin">
+                      <Properties>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                            <TitledBorder title="M&#xe1;ximo y m&#xed;nimo de cada poblaci&#xf3;n"/>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                      </AuxValues>
+
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                      <SubComponents>
+                        <Component class="javax.swing.JTable" name="tblMaxMin">
+                          <Properties>
+                            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                              <Table columnCount="5" rowCount="0">
+                                <Column editable="false" title="Poblaci&#xf3;n" type="java.lang.Object"/>
+                                <Column editable="false" title="M&#xe1;ximo" type="java.lang.Object"/>
+                                <Column editable="false" title="Turno del m&#xe1;ximo" type="java.lang.Object"/>
+                                <Column editable="false" title="M&#xed;nimo" type="java.lang.Object"/>
+                                <Column editable="false" title="Turno del m&#xed;nimo" type="java.lang.Object"/>
+                              </Table>
+                            </Property>
+                            <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                              <TableColumnModel selectionModel="0">
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="80" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="130" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="80" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="130" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                              </TableColumnModel>
+                            </Property>
+                            <Property name="selectionMode" type="int" value="0"/>
+                            <Property name="rowHeight" type="int" value="26"/>
+                          </Properties>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                    <Container class="javax.swing.JScrollPane" name="scrHistorial">
+                      <Properties>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
+                            <TitledBorder title="Poblaci&#xf3;n turno a turno"/>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+                      </AuxValues>
+
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+                      <SubComponents>
+                        <Component class="javax.swing.JTable" name="tblHistorial">
+                          <Properties>
+                            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                              <Table columnCount="4" rowCount="0">
+                                <Column editable="false" title="Turno" type="java.lang.Object"/>
+                                <Column editable="false" title="Plantas" type="java.lang.Object"/>
+                                <Column editable="false" title="Conejos" type="java.lang.Object"/>
+                                <Column editable="false" title="Lobos" type="java.lang.Object"/>
+                              </Table>
+                            </Property>
+                            <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
+                              <TableColumnModel selectionModel="0">
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="80" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                                <Column maxWidth="-1" minWidth="-1" prefWidth="100" resizable="true">
+                                  <Title/>
+                                  <Editor/>
+                                  <Renderer/>
+                                </Column>
+                              </TableColumnModel>
+                            </Property>
+                            <Property name="selectionMode" type="int" value="0"/>
+                            <Property name="rowHeight" type="int" value="26"/>
+                          </Properties>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                  </SubComponents>
+                </Container>
+              </SubComponents>
+            </Container>
+            <Component class="javax.swing.JButton" name="btnVolverSim">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Volver a la simulaci&#xf3;n"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVolverSimActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnNuevaReporte">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Nueva simulaci&#xf3;n"/>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="Segoe UI" size="14" style="0"/>
+                </Property>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnNuevaReporteActionPerformed"/>
+              </Events>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="lblEstado">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Listo."/>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="14" style="0"/>
+        </Property>
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>
