@@ -1,7 +1,5 @@
-# NetBeans / Ant
 /build/
 /dist/
 /nbproject/private/
-# Estado guardado por la propia aplicación (se genera al jugar)
 /ecosistema_guardado.txt
 /ecosistema_guardado.txt.tmp
